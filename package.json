@@ -1,0 +1,46 @@
+{
+  "name": "ask-your-database-mcp",
+  "version": "1.0.0",
+  "description": "An MCP server that lets Claude answer questions from your database. It reads, it never changes anything, and private columns stay private.",
+  "license": "MIT",
+  "author": "Vaibhav Kumar",
+  "repository": "github:vaibhav-kumar-dev/ask-your-database-mcp",
+  "type": "module",
+  "bin": {
+    "ask-your-database": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "demo": "tsx examples/make-cinema.ts",
+    "site": "vite build site",
+    "site:dev": "vite site"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/express": "^2.0.3",
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@sqlite.org/sqlite-wasm": "^3.55.0-build1",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/doto": "*",
+    "@fontsource-variable/martian-mono": "*",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

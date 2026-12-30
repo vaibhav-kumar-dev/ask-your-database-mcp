@@ -1,0 +1,20 @@
+{
+  "about": {
+    "films": "The films on the programme.",
+    "showings": "One row for each time a film is shown.",
+    "tickets": "One row per ticket. price_cents is what the guest paid. Refunded tickets keep their row.",
+    "counter": "Popcorn, drinks and sweets sold at the counter.",
+    "members": "People with a member card.",
+    "staff": "Who works here and what they earn."
+  },
+  "private": {
+    "members": [
+      "full_name",
+      "email",
+      "phone"
+    ],
+    "staff": "*"
+  },
+  "maxRows": 200,
+  "timeoutMs": 5000
+}

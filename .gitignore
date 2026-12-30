@@ -1,0 +1,7 @@
+node_modules/
+dist/
+site/dist/
+*.db
+*.log
+ask-db-log.jsonl
+.DS_Store
