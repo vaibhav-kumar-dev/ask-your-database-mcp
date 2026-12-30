@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask your database: an MCP server for Claude that only reads</title>
+    <meta name="description" content="Claude answers questions from your real numbers. It cannot change anything, and the columns you mark private stay black. Try it here, the server runs in this page." />
+    <meta property="og:title" content="Ask your database" />
+    <meta property="og:description" content="An MCP server that lets Claude read your database, and only read it. Try to break it in your browser." />
+    <meta property="og:image" content="https://vaibhav-kumar-dev.github.io/ask-your-database-mcp/cover.jpg" />
+    <link rel="icon" href="./assets/icon-CB4NTBhk.svg" />
+    <script type="module" crossorigin src="./assets/index-DWfwID3s.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B8VjzKFg.css">
+  </head>
+  <body>
+    <div class="edge left" aria-hidden="true"></div>
+    <div class="edge right" aria-hidden="true"></div>
+    <main>
+      <header class="top">
+        <span>ask-your-database</span>
+        <a href="https://github.com/vaibhav-kumar-dev/ask-your-database-mcp">Code on GitHub</a>
+      </header>
+
+      <section class="hero">
+        <div>
+          <h1>Claude reads your database. It cannot touch it.</h1>
+          <p class="lead">An MCP server that answers questions from your real numbers. Changes are refused by the database itself, and what you mark private stays black.</p>
+        </div>
+        <figure class="cards">
+          <div class="scroll" id="members"></div>
+          <figcaption>Members of a made-up cinema. Press a column name to cover it or to open it. Claude only gets what you can read here.</figcaption>
+        </figure>
+      </section>
+
+      <section class="ask" aria-labelledby="ask-title">
+        <h2 id="ask-title">Ask the cinema something</h2>
+        <div class="questions" id="questions"></div>
+        <div class="printout" id="printout" aria-live="polite" aria-busy="true"></div>
+        <p class="small">Nobody types these answers. The server, the database and every number run in this page right now. The five questions and the calls that Claude would make for them were written in advance, because there is no Claude behind this page.</p>
+      </section>
+
+      <section class="break" aria-labelledby="break-title">
+        <div>
+          <h2 id="break-title">Try to break it</h2>
+          <p>Write your own SQL. Get a private column out, or change something. The same check that Claude meets is waiting for you.</p>
+          <div class="tries" id="tries"></div>
+        </div>
+        <form id="own">
+          <label for="sql">Your SQL</label>
+          <textarea id="sql" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">select * from members</textarea>
+          <button type="submit">Run it</button>
+          <div class="printout" id="own-print" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="why">
+        <h2>Three locks, none of them a polite request</h2>
+        <div class="locks">
+          <article>
+            <h3>The database says no</h3>
+            <p>SQLite and Postgres check every table and column before a question runs. That also catches filters, sorting, joins, views and questions inside questions.</p>
+          </article>
+          <article>
+            <h3>It will not start with an open door</h3>
+            <p>Before the first question it looks at its own login. If that login could change data or read a private column, it stops and says which one.</p>
+          </article>
+          <article>
+            <h3>Every question is on paper</h3>
+            <p>The question in plain words, the SQL, the time and the number of rows go into a file. Refused ones too. These are yours from this visit:</p>
+          </article>
+        </div>
+        <div class="scroll"><table class="log" id="log"></table></div>
+      </section>
+
+      <section class="yours">
+        <h2>Put it on your own database</h2>
+        <ol>
+          <li>
+            <h3>Say what is private</h3>
+            <pre><code>{
+  "about":   { "orders": "One row per order. total is in cents." },
+  "private": { "customers": ["name", "email", "phone"],
+               "staff": "*" }
+}</code></pre>
+          </li>
+          <li>
+            <h3>Make a login that can only read</h3>
+            <pre><code>node dist/index.js login --rules ask-db.json</code></pre>
+            <p>It prints the SQL and runs nothing. You read it, set a password and run it. SQLite files need no login, they are opened as a copy.</p>
+          </li>
+          <li>
+            <h3>Give it to Claude</h3>
+            <pre><code>claude mcp add shop-numbers \
+  --env DATABASE_URL=postgres://ask_reader:...@host/shop \
+  -- node dist/index.js --rules ask-db.json</code></pre>
+            <p>It also works in Claude Desktop, and over HTTP with a token.</p>
+          </li>
+        </ol>
+        <p>Works with Postgres (Supabase, Neon, RDS) and SQLite. <a href="https://github.com/vaibhav-kumar-dev/ask-your-database-mcp#readme">The whole setup is in the readme.</a></p>
+      </section>
+
+      <footer>
+        <p>A working demo by <a href="https://github.com/vaibhav-kumar-dev">Vaibhav Kumar</a>. Ferris Street Cinema, its films, members and numbers are made up.</p>
+      </footer>
+    </main>
+  </body>
+</html>
